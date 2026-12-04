@@ -42,21 +42,22 @@
    ],
    "callEdges": 412,
    "importEdges": 344,
-   "analyzedAt": "2026-12-04T20:19:30.018Z",
-   "ms": 2862
+   "analyzedAt": "2026-12-04T20:33:50.076Z",
+   "ms": 2677
   },
   "license": "MIT",
-  "url": "https://github.com/fastapi/full-stack-fastapi-template"
+  "url": "https://github.com/fastapi/full-stack-fastapi-template",
+  "lang": "Python + TS"
  },
  {
   "id": "atlas-self",
   "name": "ATLAS (this project)",
   "blurb": "The analyzer, the local server and this site, read by themselves.",
   "stats": {
-   "files": 57,
-   "lines": 3639,
-   "components": 4,
-   "functions": 192,
+   "files": 59,
+   "lines": 3737,
+   "components": 5,
+   "functions": 193,
    "classes": 0,
    "endpoints": 0,
    "databases": 0,
@@ -66,26 +67,26 @@
    "languages": [
     {
      "name": "JavaScript",
-     "files": 30,
-     "lines": 1931,
+     "files": 31,
+     "lines": 1998,
      "parsed": true
     },
     {
      "name": "Vue",
      "files": 19,
-     "lines": 1333,
+     "lines": 1359,
      "parsed": true
     },
     {
      "name": "CSS",
      "files": 2,
-     "lines": 197,
+     "lines": 200,
      "parsed": true
     },
     {
      "name": "HTML",
-     "files": 4,
-     "lines": 96,
+     "files": 5,
+     "lines": 98,
      "parsed": true
     },
     {
@@ -95,10 +96,305 @@
      "parsed": true
     }
    ],
-   "callEdges": 243,
+   "callEdges": 244,
    "importEdges": 83,
-   "analyzedAt": "2026-12-04T20:19:30.497Z",
-   "ms": 449
-  }
+   "analyzedAt": "2026-12-04T20:33:50.602Z",
+   "ms": 495
+  },
+  "lang": "JS + Vue"
+ },
+ {
+  "id": "windirstat",
+  "name": "WinDirStat",
+  "blurb": "Disk-usage treemap for Windows: MFC views, a scanner, a treemap renderer.",
+  "stats": {
+   "files": 179,
+   "lines": 53495,
+   "components": 7,
+   "functions": 2882,
+   "classes": 199,
+   "endpoints": 0,
+   "databases": 0,
+   "externalServices": 2,
+   "dependencies": 0,
+   "importedPackages": 0,
+   "languages": [
+    {
+     "name": "C++",
+     "files": 84,
+     "lines": 38850,
+     "parsed": true
+    },
+    {
+     "name": "C",
+     "files": 91,
+     "lines": 12688,
+     "parsed": true
+    },
+    {
+     "name": "C#",
+     "files": 3,
+     "lines": 1889,
+     "parsed": true
+    },
+    {
+     "name": "JavaScript",
+     "files": 1,
+     "lines": 68,
+     "parsed": true
+    }
+   ],
+   "callEdges": 5298,
+   "importEdges": 453,
+   "analyzedAt": "2026-12-04T20:33:54.037Z",
+   "ms": 3381
+  },
+  "license": "GPL-3.0",
+  "url": "https://github.com/SolutionsAsService/windirstat",
+  "commit": "fb0446d",
+  "lang": "C++",
+  "example": true,
+  "bundled": 164,
+  "parsed": 179
+ },
+ {
+  "id": "supabase-mcp",
+  "name": "supabase-mcp",
+  "blurb": "An MCP server that exposes Supabase to AI clients: a pnpm workspace of TypeScript packages.",
+  "stats": {
+   "files": 225,
+   "lines": 52408,
+   "components": 6,
+   "functions": 951,
+   "classes": 22,
+   "endpoints": 0,
+   "databases": 2,
+   "externalServices": 10,
+   "dependencies": 50,
+   "importedPackages": 35,
+   "languages": [
+    {
+     "name": "TypeScript",
+     "files": 201,
+     "lines": 49413,
+     "parsed": true
+    },
+    {
+     "name": "CSS",
+     "files": 8,
+     "lines": 1396,
+     "parsed": true
+    },
+    {
+     "name": "JavaScript",
+     "files": 7,
+     "lines": 1271,
+     "parsed": true
+    },
+    {
+     "name": "SQL",
+     "files": 6,
+     "lines": 289,
+     "parsed": false
+    },
+    {
+     "name": "HTML",
+     "files": 3,
+     "lines": 39,
+     "parsed": true
+    }
+   ],
+   "callEdges": 658,
+   "importEdges": 362,
+   "analyzedAt": "2026-12-04T20:33:55.368Z",
+   "ms": 1235
+  },
+  "license": "Apache-2.0",
+  "url": "https://github.com/SolutionsAsService/supabase-mcp",
+  "commit": "d50069c",
+  "lang": "TypeScript",
+  "example": true,
+  "bundled": 219,
+  "parsed": 225
+ },
+ {
+  "id": "postgres-mcp",
+  "name": "postgres-mcp",
+  "blurb": "A Postgres MCP server: index tuning, health checks and query tools.",
+  "stats": {
+   "files": 56,
+   "lines": 16429,
+   "components": 2,
+   "functions": 644,
+   "classes": 65,
+   "endpoints": 0,
+   "databases": 1,
+   "externalServices": 2,
+   "dependencies": 0,
+   "importedPackages": 16,
+   "languages": [
+    {
+     "name": "Python",
+     "files": 55,
+     "lines": 16427,
+     "parsed": true
+    },
+    {
+     "name": "SQL",
+     "files": 1,
+     "lines": 2,
+     "parsed": false
+    }
+   ],
+   "callEdges": 756,
+   "importEdges": 107,
+   "analyzedAt": "2026-12-04T20:33:56.008Z",
+   "ms": 595
+  },
+  "license": "MIT",
+  "url": "https://github.com/SolutionsAsService/postgres-mcp",
+  "commit": "03c9b31",
+  "lang": "Python",
+  "example": true,
+  "bundled": 56,
+  "parsed": 56
+ },
+ {
+  "id": "iroh",
+  "name": "iroh",
+  "blurb": "Peer-to-peer QUIC connections by node id: endpoint, relay and discovery crates.",
+  "stats": {
+   "files": 149,
+   "lines": 59445,
+   "components": 6,
+   "functions": 2363,
+   "classes": 568,
+   "endpoints": 4,
+   "databases": 0,
+   "externalServices": 26,
+   "dependencies": 96,
+   "importedPackages": 99,
+   "languages": [
+    {
+     "name": "Rust",
+     "files": 149,
+     "lines": 59445,
+     "parsed": true
+    }
+   ],
+   "callEdges": 3793,
+   "importEdges": 453,
+   "analyzedAt": "2026-12-04T20:33:57.078Z",
+   "ms": 1006
+  },
+  "license": "MIT OR Apache-2.0",
+  "url": "https://github.com/SolutionsAsService/iroh",
+  "commit": "5b98ddb",
+  "lang": "Rust",
+  "example": true,
+  "bundled": 139,
+  "parsed": 149
+ },
+ {
+  "id": "laboon",
+  "name": "laboon",
+  "blurb": "A Go project with cmd/, internal/ and examples/, read as packages and call edges.",
+  "stats": {
+   "files": 555,
+   "lines": 92966,
+   "components": 13,
+   "functions": 3769,
+   "classes": 397,
+   "endpoints": 0,
+   "databases": 0,
+   "externalServices": 3,
+   "dependencies": 23,
+   "importedPackages": 7,
+   "languages": [
+    {
+     "name": "Go",
+     "files": 429,
+     "lines": 83487,
+     "parsed": true
+    },
+    {
+     "name": "C",
+     "files": 125,
+     "lines": 9462,
+     "parsed": true
+    },
+    {
+     "name": "JavaScript",
+     "files": 1,
+     "lines": 17,
+     "parsed": true
+    }
+   ],
+   "callEdges": 6117,
+   "importEdges": 284,
+   "analyzedAt": "2026-12-04T20:33:59.480Z",
+   "ms": 2211
+  },
+  "license": "Apache-2.0",
+  "url": "https://github.com/SolutionsAsService/laboon",
+  "commit": "5fb67db",
+  "lang": "Go",
+  "example": true,
+  "bundled": 487,
+  "parsed": 555
+ },
+ {
+  "id": "nginx",
+  "name": "nginx",
+  "blurb": "The web server: core, event, http and mail modules in C.",
+  "stats": {
+   "files": 418,
+   "lines": 258879,
+   "components": 10,
+   "functions": 3401,
+   "classes": 759,
+   "endpoints": 0,
+   "databases": 0,
+   "externalServices": 1,
+   "dependencies": 0,
+   "importedPackages": 0,
+   "languages": [
+    {
+     "name": "C",
+     "files": 410,
+     "lines": 258410,
+     "parsed": true
+    },
+    {
+     "name": "Perl",
+     "files": 5,
+     "lines": 389,
+     "parsed": false
+    },
+    {
+     "name": "HTML",
+     "files": 2,
+     "lines": 48,
+     "parsed": true
+    },
+    {
+     "name": "C++",
+     "files": 1,
+     "lines": 32,
+     "parsed": true
+    }
+   ],
+   "callEdges": 7858,
+   "importEdges": 6,
+   "analyzedAt": "2026-12-04T20:34:03.223Z",
+   "ms": 3595
+  },
+  "license": "BSD-2-Clause",
+  "url": "https://github.com/SolutionsAsService/nginx",
+  "commit": "2a3a19c",
+  "lang": "C",
+  "example": true,
+  "bundled": 293,
+  "parsed": 418
  }
 ]

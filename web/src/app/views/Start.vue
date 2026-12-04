@@ -42,11 +42,16 @@ async function drop(e) { over.value = false; await openDrop(e.dataTransfer); go(
     </form>
     <p class="muted" style="font:12px var(--font-mono);margin-top:8px">GitHub fetches go straight from your browser to GitHub. Private repositories need the local host.</p>
 
-    <h3>Samples (real analyses, produced by the same analyzer)</h3>
+    <h3>Examples (real open-source repositories, read by the same analyzer)</h3>
+    <p class="muted" style="font:12px var(--font-mono)">Forks from the owner's GitHub profile, each under its own licence. Click one to explore its architecture, calls, packages and source.</p>
     <div class="cards">
-      <button v-for="s in S.samples" :key="s.id" class="rcard" style="border-top-color:var(--c-function)" @click="openSample(s.id).then(() => go('overview', { s: s.id }))">
-        <b>{{ s.name }}</b><span>{{ s.blurb }}</span><span>{{ s.stats.files }} files · {{ s.stats.endpoints }} routes · {{ s.stats.functions }} functions</span>
-      </button>
+      <div v-for="s in S.samples" :key="s.id" class="rcard-wrap">
+        <button class="rcard" style="border-top-color:var(--c-function)" @click="openSample(s.id).then(() => go('overview', { s: s.id }))">
+          <b>{{ s.name }}</b><span>{{ s.blurb }}</span>
+          <span>{{ s.lang ? s.lang + ' · ' : '' }}{{ s.stats.files }} files · {{ s.stats.lines.toLocaleString() }} lines · {{ s.stats.functions.toLocaleString() }} functions<template v-if="s.stats.endpoints"> · {{ s.stats.endpoints }} routes</template></span>
+        </button>
+        <a v-if="s.url" class="srclink" :href="s.url" target="_blank" rel="noopener">{{ s.license || 'source' }} · view on GitHub</a>
+      </div>
     </div>
     <p v-if="!S.local" class="muted" style="margin-top:22px">Want to browse repositories on your own machine? <a href="/download/" style="color:var(--c-component)">Download the local host</a> and run <code>atlas serve ~/code</code>.</p>
   </template>

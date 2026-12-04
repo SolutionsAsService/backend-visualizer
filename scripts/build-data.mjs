@@ -60,8 +60,34 @@ const hero = {
   atlas: { files: S.m.stats.files, lines: S.m.stats.lines, functions: S.m.stats.functions, commit: selfCommit },
 };
 await fs.writeFile(path.join(OUT, 'hero.json'), JSON.stringify(hero, null, 1));
+// ---- examples: open-source repositories from the owner's profile, analysed by the same analyzer -------------------------------
+// Each is a shallow clone in .samples/<dir>. Source text is bundled (licences below permit it) up to a byte budget, smallest files first.
+const EXAMPLES = [
+  { id: 'windirstat', dir: 'windirstat', name: 'WinDirStat', lang: 'C++', license: 'GPL-3.0', blurb: 'Disk-usage treemap for Windows: MFC views, a scanner, a treemap renderer.' },
+  { id: 'supabase-mcp', dir: 'supabase-mcp', name: 'supabase-mcp', lang: 'TypeScript', license: 'Apache-2.0', blurb: 'An MCP server that exposes Supabase to AI clients: a pnpm workspace of TypeScript packages.' },
+  { id: 'postgres-mcp', dir: 'postgres-mcp', name: 'postgres-mcp', lang: 'Python', license: 'MIT', blurb: 'A Postgres MCP server: index tuning, health checks and query tools.' },
+  { id: 'iroh', dir: 'iroh', name: 'iroh', lang: 'Rust', license: 'MIT OR Apache-2.0', blurb: 'Peer-to-peer QUIC connections by node id: endpoint, relay and discovery crates.' },
+  { id: 'laboon', dir: 'laboon', name: 'laboon', lang: 'Go', license: 'Apache-2.0', blurb: 'A Go project with cmd/, internal/ and examples/, read as packages and call edges.' },
+  { id: 'nginx', dir: 'nginx', name: 'nginx', lang: 'C', license: 'BSD-2-Clause', blurb: 'The web server: core, event, http and mail modules in C.' },
+];
+const BUDGET = 1_400_000; const exOut = [];
+for (const ex of EXAMPLES) {
+  const dir = path.join(ROOT, '.samples', ex.dir);
+  try { await fs.access(dir); } catch { console.warn('skip example (no clone):', ex.id); continue; }
+  const url = `https://github.com/SolutionsAsService/${ex.dir}`; let commit = ''; try { commit = execFileSync('git', ['-C', dir, 'rev-parse', '--short', 'HEAD']).toString().trim(); } catch {}
+  const meta = { name: ex.name, source: 'sample', license: ex.license, url, commit, description: ex.blurb };
+  const m = await analyzeDir(dir, { name: ex.name, meta, keepFiles: true });
+  const parsed = new Set(m.files.filter((x) => x.lang).map((x) => x.path));
+  const cand = m._files.filter((f) => f.text != null && parsed.has(f.path)).sort((a, b) => a.text.length - b.text.length);
+  const files = {}; let used = 0; for (const f of cand) { if (used + f.text.length > BUDGET) continue; files[f.path] = f.text; used += f.text.length; }
+  delete m._files; m.meta.bundled = Object.keys(files).length; m.meta.parsed = parsed.size;
+  await fs.writeFile(path.join(OUT, `${ex.id}.json`), JSON.stringify({ model: m, files }));
+  exOut.push({ id: ex.id, name: ex.name, blurb: ex.blurb, stats: m.stats, license: ex.license, url, commit, lang: ex.lang, example: true, bundled: Object.keys(files).length, parsed: parsed.size });
+  console.log(`example ${ex.id}: ${m.stats.files} files ${m.stats.lines} lines, ${m.stats.endpoints} routes, ${m.stats.functions} fn, bundled ${Object.keys(files).length}/${parsed.size} (${(used / 1e6).toFixed(2)} MB)`);
+}
 await fs.writeFile(path.join(OUT, 'samples.json'), JSON.stringify([
-  { id: 'fastapi-template', name: m.name, blurb: 'A public FastAPI + React backend: routes, an ORM layer, env vars, 49 packages.', stats: m.stats, license: 'MIT', url: fsMeta.url },
-  { id: 'atlas-self', name: 'ATLAS (this project)', blurb: 'The analyzer, the local server and this site, read by themselves.', stats: S.m.stats },
+  { id: 'fastapi-template', name: m.name, blurb: 'A public FastAPI + React backend: routes, an ORM layer, env vars, 49 packages.', stats: m.stats, license: 'MIT', url: fsMeta.url, lang: 'Python + TS' },
+  { id: 'atlas-self', name: 'ATLAS (this project)', blurb: 'The analyzer, the local server and this site, read by themselves.', stats: S.m.stats, lang: 'JS + Vue' },
+  ...exOut,
 ], null, 1));
 console.log(`samples: ${m.name} ${m.stats.files} files, ${m.stats.endpoints} routes; atlas-self ${S.m.stats.files} files`);

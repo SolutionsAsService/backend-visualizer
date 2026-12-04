@@ -14,6 +14,9 @@ node server/atlas.mjs analyze ./repo    # JSON model to stdout
 
 Download: `site/download/atlas-0.1.0.zip` (Node 20+, no install step; Dockerfile and compose.yml inside).
 
+## Examples
+The home page and the workbench start view open six real open-source repositories (WinDirStat, supabase-mcp, postgres-mcp, iroh, laboon, nginx). To rebuild them, shallow-clone each fork into `.samples/<name>` and run `npm run build:web`.
+
 ## Layout
 
 | Path | What |

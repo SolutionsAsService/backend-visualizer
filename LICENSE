@@ -1,2 +1,5 @@
 Copyright (c) SolutionsAsService. All rights reserved until a licence is chosen by the owner.
 Bundled: web-tree-sitter and tree-sitter-wasms grammars (MIT), highlight.js (BSD-3-Clause), Vue (MIT), d3 (ISC), fflate (MIT).
+
+Bundled examples: site/data/<id>.json for windirstat, supabase-mcp, postgres-mcp, iroh, laboon and nginx contain source text of those open-source
+projects under their own licences (GPL-3.0, Apache-2.0, MIT, MIT OR Apache-2.0, Apache-2.0, BSD-2-Clause). See site/data/EXAMPLES-LICENSES.txt.

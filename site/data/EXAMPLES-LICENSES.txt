@@ -1,0 +1,10 @@
+Third-party example sources bundled in the files named ex-*.json / <id>.json under /data/
+
+Each example is a shallow clone of a fork on https://github.com/SolutionsAsService, analysed by ATLAS. Source text is included, up to 1.4 MB per example, under the licence of that project. Licence texts are in the project repositories.
+
+- WinDirStat: GPL-3.0 - https://github.com/SolutionsAsService/windirstat @ fb0446d (164 of 179 parsed files bundled)
+- supabase-mcp: Apache-2.0 - https://github.com/SolutionsAsService/supabase-mcp @ d50069c (219 of 225 parsed files bundled)
+- postgres-mcp: MIT - https://github.com/SolutionsAsService/postgres-mcp @ 03c9b31 (56 of 56 parsed files bundled)
+- iroh: MIT OR Apache-2.0 - https://github.com/SolutionsAsService/iroh @ 5b98ddb (139 of 149 parsed files bundled)
+- laboon: Apache-2.0 - https://github.com/SolutionsAsService/laboon @ 5fb67db (487 of 555 parsed files bundled)
+- nginx: BSD-2-Clause - https://github.com/SolutionsAsService/nginx @ 2a3a19c (293 of 418 parsed files bundled)

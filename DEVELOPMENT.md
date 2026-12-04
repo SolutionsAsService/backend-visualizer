@@ -8,6 +8,10 @@
 - Site: Vue multi-page (home, workbench, download, docs), PWA, downloadable zip.
 - Tests: 10 analyzer tests (`npm test`); e2e 12 checks (`node scripts/e2e.cjs`, needs Playwright and `.samples/`); `npm run check`.
 
+- Examples (added 2026-12-04): WinDirStat (C++), supabase-mcp (TS), postgres-mcp (Python), iroh (Rust), laboon (Go), nginx (C), shallow clones of forks on the owner's profile kept in `.samples/` (git-ignored) and analysed by `scripts/build-data.mjs` (`EXAMPLES` list). Source is bundled up to 1.4 MB per example, smallest files first; files over budget show as not bundled. Licences in `site/data/EXAMPLES-LICENSES.txt`. Shown on the home page and in the workbench start view; deep link `/app/#/overview?s=<id>`.
+- Analyzer fixes from the examples: imports resolving to non-source files no longer crash; a folder holding at least 75% of a 40+ file repo is split by its next directory level.
+- Not covered by examples: Java, C#, PHP, Ruby (no suitable licensed fork picked); GAP (5,205 files) exceeds the 4,000-file cap.
+
 ## Not built (stated plainly on the site)
 AI architect, runtime/OpenTelemetry, DB schema/ERD, data-flow tracing, GraphQL/gRPC, server-side git clone, Perl/SQL parsing (counted only), cross-file FastAPI `include_router` prefixes. Call edges are name-based, so ambiguous ones are marked inferred.
 

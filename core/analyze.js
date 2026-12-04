@@ -44,6 +44,15 @@ function pickComponents(paths, manifests) {
     }
     out.set(p, comp);
   }
+  // one folder holding most of a large repository is not an architecture: split it by its next directory level (at most twice)
+  for (let pass = 0; pass < 2 && paths.length >= 40; pass++) {
+    const count = new Map(); for (const c of out.values()) count.set(c.id, (count.get(c.id) || 0) + 1);
+    const [big, n] = [...count].filter(([id]) => id !== '(root)').sort((a, b) => b[1] - a[1])[0] || [];
+    if (!big || n < paths.length * 0.75) break;
+    const next = new Map(); for (const [f, c] of out) if (c.id === big && f.startsWith(big + '/')) { const rest = f.slice(big.length + 1).split('/'); if (rest.length > 1) next.set(f, `${big}/${rest[0]}`); }
+    if (new Set(next.values()).size < 2) break;
+    for (const [f, id] of next) out.set(f, { id, name: id });
+  }
   return out;
 }
 
@@ -108,7 +117,7 @@ export async function analyze({ name, files, getParser, meta = {}, onProgress = 
     for (const im of ex.imports) {
       const r = resolve(lang, p, im.spec); importTotal++;
       if (r.files.length) {
-        for (const t of r.files) { if (t === p) continue; set.add(t); edge(`f:${p}`, `f:${t}`, fileRec.get(p).test && !fileRec.get(t).test ? 'TESTS' : 'IMPORTS', { line: im.line, m: 'ast-import', c: r.conf === 'static' ? 'static' : 'inferred', spec: im.spec }); }
+        for (const t of r.files) { if (t === p || !fileRec.has(t)) continue; set.add(t); edge(`f:${p}`, `f:${t}`, fileRec.get(p).test && !fileRec.get(t).test ? 'TESTS' : 'IMPORTS', { line: im.line, m: 'ast-import', c: r.conf === 'static' ? 'static' : 'inferred', spec: im.spec }); }
       } else if (r.ext) {
         const key = `${r.ext.eco}:${r.ext.name}`; let x = extNodes.get(key);
         if (!x) { x = { id: `x:${key}`, eco: r.ext.eco, name: r.ext.name, declared: null, users: 0 }; extNodes.set(key, x); }

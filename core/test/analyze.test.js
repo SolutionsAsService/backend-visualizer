@@ -103,3 +103,14 @@ test('Tarjan SCC handles a long chain without recursion limits', () => {
   const adj = new Map(); for (let i = 0; i < 50000; i++) adj.set(i, [i + 1]); adj.set(50000, [0]);
   const c = sccs(adj); assert.equal(c.filter((x) => x.length > 1).length, 1); assert.equal(c.find((x) => x.length > 1).length, 50001);
 });
+
+test('an import that resolves to a non-source file (json) is skipped, not a crash', async () => {
+  const m = await run({ 'a.ts': "import cfg from './cfg.json';\nexport const x = cfg;\n", 'cfg.json': '{"a":1}\n' });
+  assert.equal(edges(m, 'IMPORTS').length, 0);
+});
+
+test('a single folder holding most of a large repository is split into components', async () => {
+  const files = {}; for (let i = 0; i < 45; i++) files[`app/${i % 3 === 0 ? 'core' : i % 3 === 1 ? 'ui' : 'io'}/f${i}.js`] = `export const v${i} = ${i};\n`;
+  const m = await run(files);
+  assert.deepEqual(m.components.map((c) => c.key).sort(), ['app/core', 'app/io', 'app/ui']);
+});

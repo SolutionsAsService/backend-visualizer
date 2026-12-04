@@ -1,7 +1,11 @@
 <script setup>
 import Chrome from '../shared/Chrome.vue';
 import Foot from '../shared/Foot.vue';
+import { ref, onMounted } from 'vue';
 import HeroPlate from './HeroPlate.vue';
+
+const examples = ref([]);
+onMounted(async () => { try { examples.value = (await fetch('/data/samples.json').then((r) => r.json())).filter((x) => x.example); } catch { /* the section simply stays empty offline */ } });
 
 const evidence = [
   { name: 'Confirmed in source', note: 'The symbol, import or route text exists at this file and line.', dash: '', w: 3, state: 'in this release' },
@@ -38,6 +42,19 @@ const langs = [
           </div>
         </div>
         <HeroPlate />
+      </div>
+    </section>
+
+    <section class="band night" v-if="examples.length">
+      <div class="wrap">
+        <p class="kicker">Try it on real code</p>
+        <h2>Six open-source repositories, already charted.</h2>
+        <p class="lead">Each one opens in the workbench with its architecture, call graph, packages and source. Figures below come from the analysis, not from the READMEs.</p>
+        <ul class="exlist">
+          <li v-for="e in examples" :key="e.id">
+            <a :href="`/app/#/overview?s=${e.id}`"><b>{{ e.name }}</b><span class="mono">{{ e.lang }} · {{ e.license }}</span><span class="mono">{{ e.stats.files }} files · {{ e.stats.lines.toLocaleString() }} lines · {{ e.stats.functions.toLocaleString() }} functions</span><em>{{ e.blurb }}</em></a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -122,6 +139,10 @@ const langs = [
 .card p { margin: 0; color: var(--ink2); }
 .card pre { margin: 0; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; overflow-x: auto; }
 .card .btn { margin-top: auto; align-self: flex-start; }
+.exlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.exlist a { display: flex; flex-direction: column; gap: 6px; min-height: 44px; height: 100%; padding: 16px; background: var(--bg2); border: 1px solid var(--line2); border-top: 4px solid var(--c-function); text-decoration: none; }
+.exlist a:hover { border-color: var(--ink); }
+.exlist b { font-size: 20px; } .exlist .mono { font-size: 13px; color: var(--ink2); } .exlist em { font-style: normal; color: var(--ink2); font-size: 15px; }
 .langs { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .langs th, .langs td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line2); vertical-align: top; }
 .langs thead th { font: 600 12px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); border-bottom: 2px solid var(--ink); }

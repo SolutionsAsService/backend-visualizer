@@ -44,8 +44,8 @@
   ],
   "callEdges": 412,
   "importEdges": 344,
-  "analyzedAt": "2026-12-04T20:19:30.018Z",
-  "ms": 2862
+  "analyzedAt": "2026-12-04T20:33:50.076Z",
+  "ms": 2677
  },
  "comps": [
   {
@@ -294,9 +294,9 @@
   "callConf": 0.288
  },
  "atlas": {
-  "files": 57,
-  "lines": 3639,
-  "functions": 192,
-  "commit": "260061d"
+  "files": 59,
+  "lines": 3737,
+  "functions": 193,
+  "commit": "2209430"
  }
 }
