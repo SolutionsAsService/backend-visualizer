@@ -44,6 +44,8 @@ const toc = [['start', 'Quick start'], ['modes', 'Browser and local host'], ['re
         <section id="views"><h2>The views</h2>
           <dl>
             <dt>Architecture</dt><dd>Components, then files, then symbols. Double-click or press Enter on a node to drill in; the breadcrumb climbs back. Search highlights, “isolate selection” hides everything except a node and its neighbours, import cycles get a dashed ring.</dd>
+            <dt>Anatomy</dt><dd>Every function and method as a node, calls as edges, sized by how often a function is called and coloured by component. It opens on the most connected few hundred; the slider adds tissue. Double-click a node to trace from it.</dd>
+            <dt>Trace</dt><dd>How the program runs: pick a route, a main function or a busy function and follow it in call order, with its file, line, evidence grade and the data stores or env vars its file touches, and the source beside each step.</dd>
             <dt>Call graph</dt><dd>Trace a function forward or backward to a chosen depth. Recursion is marked, not followed.</dd>
             <dt>API explorer</dt><dd>Routes with a static flow: route, handler, what it calls over three hops, and the data libraries, hosts and environment variables in the files on that path.</dd>
             <dt>Data and config</dt><dd>Inferred databases and queues, environment variable <em>names</em> (values are never read), and external hosts named in source.</dd>
@@ -96,7 +98,7 @@ scripts/   build, palette and consistency checks</pre>
 .lede { font-size: 19px; max-width: 62ch; }
 .docs a { color: var(--c-component); }
 .docs code { font-family: var(--font-mono); font-size: .9em; background: var(--bg2); padding: 1px 5px; }
-.docs pre { background: #06121e; color: #e8f0f6; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+.docs pre { background: #030d0f; color: #e6f3f1; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
 .docs pre code { background: none; }
 .dt { width: 100%; border-collapse: collapse; font-size: 15px; }
 .dt th, .dt td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line2); vertical-align: top; }

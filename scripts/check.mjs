@@ -17,4 +17,5 @@ if (!html.includes('https://backend-visualizer.shadw.app/') || !/og:image" conte
 const dist = j('site/data/dist.json'); const zs = fs.statSync(path.join(root, 'site', dist.file || 'x')).size; if (zs !== dist.bytes) bad.push('dist.json bytes disagree with zip');
 const hero = j('web/public/data/hero.json'), s = j('web/public/data/fastapi-template.json');
 const m = s.model || s; if (hero.routes && m.endpoints && hero.routes.total !== m.endpoints.length) bad.push(`hero routes ${hero.routes.total} != model ${m.endpoints.length}`);
+if (hero.scan && hero.pulse) { if (hero.pulse.functions !== hero.scan.total) bad.push('hero pulse and scan disagree on function count'); if (hero.scan.edges > (m.stats ? m.stats.callEdges : 1e9)) bad.push('hero scan edges exceed model call edges'); }
 if (bad.length) { console.error('CHECK FAILED\n- ' + bad.join('\n- ')); process.exit(1); } console.log('check ok');

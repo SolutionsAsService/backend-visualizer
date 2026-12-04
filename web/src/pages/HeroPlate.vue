@@ -30,8 +30,8 @@ const geo = computed(() => {
 });
 
 const META = {
-  map: { label: 'ARCHITECTURE', color: 'var(--c-component)', href: '/app/#/architecture?s=fastapi-template', aria: 'Architecture map' },
-  calls: { label: 'CALL GRAPH', color: 'var(--c-function)', href: '/app/#/calls?s=fastapi-template', aria: 'Call graph' },
+  map: { label: 'ANATOMY', color: 'var(--c-component)', href: '/app/#/anatomy?s=fastapi-template', aria: 'Function anatomy graph' },
+  calls: { label: 'TRACE', color: 'var(--c-function)', href: '/app/#/trace?s=fastapi-template', aria: 'Request trace' },
   routes: { label: 'API ROUTES', color: 'var(--c-endpoint)', href: '/app/#/api?s=fastapi-template', aria: 'API explorer' },
   data: { label: 'DATA AND CONFIG', color: 'var(--c-database)', href: '/app/#/data?s=fastapi-template', aria: 'Data and configuration' },
   packages: { label: 'PACKAGES', color: 'var(--c-package)', href: '/app/#/dependencies?s=fastapi-template', aria: 'Dependencies' },
@@ -39,37 +39,34 @@ const META = {
   health: { label: 'DIAGNOSTICS', color: 'var(--c-signal)', href: '/app/#/diagnostics?s=fastapi-template', aria: 'Diagnostics' },
   run: { label: 'RUN IT', color: 'var(--c-external)', href: '/download/', aria: 'Download and host locally' },
 };
-const tiles = computed(() => geo.value.tiles.map((t) => ({ ...t, ...META[t.id] })));
+const tiles = computed(() => geo.value.tiles.map((t) => ({ ...t, ...META[t.id], ...(t.id === 'calls' && hero.value ? { href: `/app/#/trace?s=fastapi-template&fn=${encodeURIComponent(hero.value.trace.root.id)}` } : {}) })));
 
-// ---- architecture islands (deterministic force layout, fitted into a region of the map tile) ----
-const islands = computed(() => {
-  if (!hero.value) return { nodes: [], links: [] };
+// ---- anatomy scan: the real function graph of the sample, positions computed once at build time (scripts/build-data.mjs) ----
+const HUES = ['--c-component', '--c-module', '--c-function', '--c-endpoint', '--c-database', '--c-external', '--c-package', '--c-signal'];
+const scan = computed(() => {
+  if (!hero.value || !hero.value.scan) return { nodes: [], links: [], labels: [] };
   const c = geo.value.compact; const t = geo.value.tiles[0];
-  const R = c ? { x: 176, y: 12, w: 170, h: t.h - 34 } : { x: 24, y: 120, w: t.w - 48, h: t.h - 120 - 24 };
-  const maxL = Math.max(...hero.value.comps.map((x) => x.lines));
-  const rMax = c ? 30 : 64, rMin = c ? 7 : 16;
-  const nodes = hero.value.comps.slice(0, c ? 5 : 7).map((x) => ({ ...x, r: rMin + (rMax - rMin) * Math.sqrt(x.lines / maxL) }));
-  const keys = new Set(nodes.map((n) => n.key));
-  const links = hero.value.links.filter((l) => keys.has(l.a) && keys.has(l.b)).map((l) => ({ source: l.a, target: l.b, n: l.n }));
-  nodes.forEach((n, i) => { n.x = R.w / 2 + Math.cos(i * 2.4) * 40; n.y = R.h / 2 + Math.sin(i * 2.4) * 30; });
-  const sim = forceSimulation(nodes).randomSource(() => 0.5)
-    .force('link', forceLink(links).id((d) => d.key).distance(c ? 40 : 150).strength(0.5))
-    .force('charge', forceManyBody().strength(c ? -40 : -420))
-    .force('x', forceX(R.w / 2).strength(0.08)).force('y', forceY(R.h / 2).strength(0.12))
-    .force('collide', forceCollide((d) => d.r + (c ? 4 : 26))).stop();
-  for (let i = 0; i < 300; i++) sim.tick();
-  const labelRoom = c ? 14 : 20;
-  const minX = Math.min(...nodes.map((n) => n.x - n.r)), maxX = Math.max(...nodes.map((n) => n.x + n.r)), minY = Math.min(...nodes.map((n) => n.y - n.r)), maxY = Math.max(...nodes.map((n) => n.y + n.r + labelRoom));
-  const s = Math.min(1.3, R.w / (maxX - minX), R.h / (maxY - minY));
-  const ox = R.x + (R.w - (maxX - minX) * s) / 2 - minX * s, oy = R.y + (R.h - (maxY - minY) * s) / 2 - minY * s;
-  const out = nodes.map((n) => ({ ...n, x: n.x * s + ox, y: n.y * s + oy, r: n.r * s }));
-  const by = new Map(out.map((n) => [n.key, n]));
-  return { nodes: out, links: links.map((l) => ({ a: by.get(l.source.key || l.source), b: by.get(l.target.key || l.target), n: l.n })).filter((l) => l.a && l.b) };
+  const R = c ? { x: 150, y: 12, w: 198, h: t.h - 26 } : { x: 28, y: 120, w: t.w - 56, h: 268 };
+  const all = hero.value.scan.nodes; const keep = c ? new Set([...all].sort((a, b) => b.d - a.d).slice(0, 110).map((n) => n.i)) : null;
+  for (const n of all) if (n.path && keep) keep.add(n.i);
+  const pick = all.filter((n) => !keep || keep.has(n.i));
+  const x0 = Math.min(...pick.map((n) => n.x)), x1 = Math.max(...pick.map((n) => n.x)), y0 = Math.min(...pick.map((n) => n.y)), y1 = Math.max(...pick.map((n) => n.y));
+  const kx = R.w / (x1 - x0 || 1), ky = R.h / (y1 - y0 || 1); const ox = R.x, oy = R.y; // layout is only position: the graph is stretched to fill its region
+  const nodes = pick.map((n) => ({ ...n, X: ox + (n.x - x0) * kx, Y: oy + (n.y - y0) * ky, r: Math.min(c ? 5 : 9, (c ? 1.6 : 2.2) + Math.sqrt(n.fi) * (c ? 0.9 : 1.5)), col: `var(${HUES[n.c % HUES.length]})` }));
+  const by = new Map(nodes.map((n) => [n.i, n]));
+  const links = hero.value.scan.links.map((l) => ({ a: by.get(l[0]), b: by.get(l[1]), path: l[2] })).filter((l) => l.a && l.b);
+  const labels = c ? [] : nodes.filter((n) => n.path).sort((a, b) => b.d - a.d).slice(0, 4).sort((a, b) => a.Y - b.Y).map((n, i) => ({ ...n, LX: R.x + 4, LY: R.y + 6 + i * 16 }));
+  return { nodes, links, labels };
+});
+const pulse = computed(() => {
+  if (!hero.value || !hero.value.pulse || geo.value.compact) return '';
+  const v = hero.value.pulse.values; const w = geo.value.tiles[0].w - 56; const top = 398, base = 428, mx = hero.value.pulse.max;
+  return v.map((x, i) => `${i ? 'L' : 'M'}${(28 + (i / (v.length - 1)) * w).toFixed(1)} ${(base - (Math.min(x, mx) / mx) * (base - top)).toFixed(1)}`).join('');
 });
 
 const figs = computed(() => hero.value ? ({
-  map: [hero.value.stats.components, 'components'], calls: [fmt(hero.value.stats.callEdges), 'calls'], routes: [hero.value.routes.total, 'routes'],
-  data: [hero.value.data.env, 'env vars'], packages: [hero.value.stats.importedPackages, 'packages'], source: [hero.value.stats.functions, 'functions'],
+  map: [fmt(hero.value.scan.total), 'functions'], calls: [fmt(hero.value.stats.callEdges), 'calls'], routes: [hero.value.routes.total, 'routes'],
+  data: [hero.value.data.env, 'env vars'], packages: [hero.value.stats.importedPackages, 'packages'], source: [fmt(hero.value.stats.lines), 'lines'],
   health: [hero.value.health.score, '/100 score'],
 }) : {});
 const lx = computed(() => (geo.value.compact ? 16 : 24));
@@ -84,9 +81,10 @@ const dash = (n) => (n > 2 ? '' : '4 4');
 
 <template>
   <div ref="box" class="plate-box">
-    <svg v-if="hero" class="plate" :viewBox="`0 0 ${geo.W} ${geo.H}`" role="group" :aria-label="`Chart plate: ATLAS analysis of ${hero.repo.name}, eight views`" preserveAspectRatio="xMidYMin meet">
+    <svg v-if="hero" class="plate" :viewBox="`0 0 ${geo.W} ${geo.H}`" role="group" :aria-label="`Chart plate: ATLAS analysis of ${hero.repo.name}, eight views, led by a function-level anatomy graph`" preserveAspectRatio="xMidYMin meet">
       <defs>
-        <pattern id="grat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#12304a" stroke-width="1" /></pattern>
+        <pattern id="grat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#103238" stroke-width="1" /></pattern>
+        <linearGradient id="sweepg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ae38a" stop-opacity="0" /><stop offset="1" stop-color="#4ae38a" stop-opacity=".22" /></linearGradient>
         <clipPath v-for="t in tiles" :id="`clip-${t.id}`" :key="'c' + t.id"><rect :x="0" :y="0" :width="t.w" :height="t.h" /></clipPath>
       </defs>
       <g v-for="t in tiles" :key="t.id" :transform="`translate(${t.x} ${t.y})`">
@@ -94,23 +92,28 @@ const dash = (n) => (n > 2 ? '' : '4 4');
           <rect class="tile-bg" :width="t.w" :height="t.h" />
           <rect :width="t.w" :height="t.h" fill="url(#grat)" opacity=".7" />
           <rect :width="6" :height="t.h" :fill="t.color" />
+          <path :d="`M${t.w - 14} 1H${t.w - 1}V14M1 ${t.h - 14}V${t.h - 1}H14M${t.w - 14} ${t.h - 1}H${t.w - 1}V${t.h - 14}`" fill="none" :stroke="t.color" stroke-width="1.5" />
           <g :clip-path="`url(#clip-${t.id})`">
             <text :x="lx" :y="geo.compact ? 20 : 30" class="lbl" :fill="t.color">{{ t.label }}</text>
             <text v-if="figs[t.id]" :x="lx" :y="figY(t)" class="fig" :style="{ fontSize: figSize(t) }">{{ figs[t.id][0] }}<tspan v-if="geo.compact" class="unit" dx="5">{{ figs[t.id][1] }}</tspan><tspan v-else dx="14">{{ figs[t.id][1] }}</tspan></text>
 
-            <!-- ARCHITECTURE -->
+            <!-- ANATOMY -->
             <template v-if="t.id === 'map'">
-              <text v-if="!geo.compact" x="24" y="106" class="sub">{{ fmt(hero.stats.files) }} files · {{ fmt(hero.stats.lines) }} lines · {{ hero.stats.languages.slice(0, 3).map((l) => l.name).join(' · ') }}</text>
-              <text v-else x="16" y="76" class="sub">{{ fmt(hero.stats.files) }} files</text>
-              <text v-if="geo.compact" x="16" y="94" class="sub">{{ fmt(hero.stats.lines) }} lines</text>
+              <text v-if="!geo.compact" x="28" y="106" class="sub">{{ hero.scan.edges }} calls · {{ fmt(hero.stats.files) }} files · {{ hero.stats.languages.slice(0, 2).map((l) => l.name).join(' · ') }} · tests excluded</text>
+              <text v-else x="16" y="76" class="sub">{{ hero.scan.edges }} calls</text>
+              <text v-if="geo.compact" x="16" y="94" class="sub">{{ fmt(hero.stats.files) }} files</text>
               <text v-if="geo.compact" x="16" y="112" class="sub">{{ hero.stats.languages[0].name }}</text>
-              <g v-for="(l, i) in islands.links" :key="'l' + i"><line :x1="l.a.x" :y1="l.a.y" :x2="l.b.x" :y2="l.b.y" stroke="var(--c-component)" :stroke-width="Math.min(5, 1 + l.n / 12)" :stroke-dasharray="dash(l.n)" opacity=".75" /></g>
-              <g v-for="n in islands.nodes" :key="n.key">
-                <circle :cx="n.x" :cy="n.y" :r="n.r" fill="var(--c-component)" fill-opacity=".14" stroke="var(--c-component)" stroke-width="2" />
-                <circle :cx="n.x" :cy="n.y" :r="Math.max(2.5, n.r * 0.16)" fill="var(--c-component)" />
-                <text v-if="!geo.compact || n.r >= 14" :x="n.x" :y="n.y + n.r + (geo.compact ? 12 : 17)" text-anchor="middle" class="node">{{ cut(n.name, geo.compact ? 9 : 16) }}</text>
-                <text v-if="!geo.compact && n.r > 24" :x="n.x" :y="n.y + 20" text-anchor="middle" class="nodeN">{{ n.files }} files</text>
+              <g class="specimen-ticks" aria-hidden="true"><path v-if="!geo.compact" :d="Array.from({ length: 28 }, (_, i) => `M${28 + i * 20} ${i % 5 ? 112 : 108}V116`).join('')" stroke="var(--line2)" stroke-width="1" /></g>
+              <g aria-hidden="true">
+                <line v-for="(l, i) in scan.links" :key="'l' + i" :x1="l.a.X" :y1="l.a.Y" :x2="l.b.X" :y2="l.b.Y" :stroke="l.path ? 'var(--c-signal)' : 'var(--ink2)'" :stroke-width="l.path ? (geo.compact ? 1.6 : 2.2) : 0.6" :opacity="l.path ? 1 : 0.38" />
+                <circle v-for="n in scan.nodes" :key="n.i" :cx="n.X" :cy="n.Y" :r="n.r" :fill="n.col" :fill-opacity="n.path ? 1 : 0.35" :stroke="n.path ? 'var(--c-signal)' : n.col" :stroke-width="n.path ? 2 : 1" />
+                <g v-for="n in scan.labels" :key="'t' + n.i"><line :x1="n.LX + Math.min(150, n.name.length * 7.4 + 6)" :y1="n.LY - 4" :x2="n.X" :y2="n.Y" stroke="var(--c-signal)" stroke-width="1" stroke-dasharray="2 3" /><text :x="n.LX" :y="n.LY" class="pathlbl">{{ cut(n.name, 22) }}</text></g>
               </g>
+              <g v-if="!geo.compact && pulse">
+                <text x="28" y="394" class="tiny">COMPLEXITY PULSE · peak {{ hero.pulse.max }} · per {{ hero.pulse.buckets }} functions, file order</text>
+                <path :d="pulse" fill="none" stroke="var(--c-module)" stroke-width="1.6" stroke-linejoin="round" class="ecg" />
+              </g>
+              <rect class="sweep" x="0" y="0" :width="t.w" height="46" fill="url(#sweepg)" />
             </template>
 
             <!-- CALL GRAPH -->
@@ -203,6 +206,11 @@ const dash = (n) => (n > 2 ? '' : '4 4');
 .plate .src { font-size: 12px; fill: var(--ink2); }
 .plate .gut { font-size: 12px; fill: var(--mute); }
 .plate .node { font-size: 13px; fill: var(--ink); font-weight: 600; }
+.plate .pathlbl { font-size: 12px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--bg2); stroke-width: 3px; }
+.plate .tiny { font-size: 10.5px; letter-spacing: .08em; fill: var(--mute); }
+.plate .ecg { filter: drop-shadow(0 0 3px var(--c-module)); }
+@keyframes plate-sweep { from { transform: translateY(-50px); } to { transform: translateY(470px); } }
+.plate .sweep { animation: plate-sweep 8s linear infinite; pointer-events: none; }
 .plate .nodeN { font-size: 13px; fill: var(--ink2); }
 .plate-wait { min-height: 360px; display: grid; place-items: center; color: var(--mute); font: 600 13px var(--font-mono); }
 .plate-cap { margin: 14px auto 0; max-width: 1200px; font: 12px/1.5 var(--font-mono); color: var(--mute); }

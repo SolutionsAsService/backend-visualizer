@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Measure the ATLAS palette: min pairwise dE76 between category hues, and WCAG contrast of each hue on each ground.
-Source system: nautical chart colours (IHO night/day charts) and IALA buoyage marks. Exit 1 on any failure."""
+Source system: the patient-monitor trace colour code (ECG green, SpO2 cyan, arterial-pressure red, temperature yellow) plus antiseptic and marker dyes (iodine, gentian violet, fluorescence marker), on a monitor-black ground; the day zone is surgical-drape green-white. Exit 1 on any failure."""
 import itertools, json, sys
 
 def lin(c): c/=255; return c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4
@@ -14,17 +14,17 @@ def lab(h):
     return (116*f(y)-16, 500*(f(x)-f(y)), 200*(f(y)-f(z)))
 def de(a,b): return sum((p-q)**2 for p,q in zip(lab(a),lab(b)))**0.5
 
-# category hue -> (night, day)   ground: night chart navy / day chart paper
-GROUND = {'night':'#06121e','night2':'#0c2033','day':'#f4ecd8','day2':'#e9dfc3'}
+# category hue -> (night, day)   ground: night monitor black-teal / day surgical drape
+GROUND = {'night':'#030d0f','night2':'#08191d','day':'#e6efea','day2':'#e9dfc3'}
 CAT = {
- 'component': ('#34c6e8','#0a82a6'),   # deep-water cyan
- 'module':    ('#3ccf7c','#14724a'),   # IALA starboard green
- 'function':  ('#f1c232','#8c7000'),   # special-mark yellow
- 'endpoint':  ('#ff6b57','#b8321f'),   # IALA port red
- 'database':  ('#d9a066','#7a3e1a'),   # charted land ochre
- 'external':  ('#a78bfa','#6240c8'),   # buoy violet
- 'package':   ('#b4c0cc','#34363c'),   # sounding slate
- 'signal':    ('#ff3ec9','#a8157f'),   # chart magenta: hazard / the argument
+ 'component': ('#34c6e8','#0a82a6'),   # SpO2 trace cyan
+ 'module':    ('#4ae38a','#0f7a4c'),   # ECG trace green
+ 'function':  ('#f1c232','#8c7000'),   # temperature trace yellow
+ 'endpoint':  ('#ff6b57','#b8321f'),   # arterial pressure red
+ 'database':  ('#d9a066','#7a3e1a'),   # povidone-iodine amber
+ 'external':  ('#a78bfa','#6240c8'),   # gentian violet
+ 'package':   ('#b4c0cc','#34363c'),   # gauze grey
+ 'signal':    ('#ff3ec9','#a8157f'),   # fluorescence marker: the signal
 }
 ok=True; out={'night':{}, 'day':{}}
 for mode,i,grounds in (('night',0,('night','night2')),('day',1,('day','day2'))):

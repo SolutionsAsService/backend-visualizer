@@ -42,8 +42,8 @@
    ],
    "callEdges": 412,
    "importEdges": 344,
-   "analyzedAt": "2026-12-04T20:33:50.076Z",
-   "ms": 2677
+   "analyzedAt": "2026-12-04T20:47:15.077Z",
+   "ms": 2582
   },
   "license": "MIT",
   "url": "https://github.com/fastapi/full-stack-fastapi-template",
@@ -54,10 +54,10 @@
   "name": "ATLAS (this project)",
   "blurb": "The analyzer, the local server and this site, read by themselves.",
   "stats": {
-   "files": 59,
-   "lines": 3737,
+   "files": 61,
+   "lines": 3959,
    "components": 5,
-   "functions": 193,
+   "functions": 197,
    "classes": 0,
    "endpoints": 0,
    "databases": 0,
@@ -68,19 +68,19 @@
     {
      "name": "JavaScript",
      "files": 31,
-     "lines": 1998,
+     "lines": 2030,
      "parsed": true
     },
     {
      "name": "Vue",
-     "files": 19,
-     "lines": 1359,
+     "files": 21,
+     "lines": 1534,
      "parsed": true
     },
     {
      "name": "CSS",
      "files": 2,
-     "lines": 200,
+     "lines": 215,
      "parsed": true
     },
     {
@@ -96,10 +96,10 @@
      "parsed": true
     }
    ],
-   "callEdges": 244,
-   "importEdges": 83,
-   "analyzedAt": "2026-12-04T20:33:50.602Z",
-   "ms": 495
+   "callEdges": 247,
+   "importEdges": 93,
+   "analyzedAt": "2026-12-04T20:47:15.642Z",
+   "ms": 528
   },
   "lang": "JS + Vue"
  },
@@ -146,8 +146,8 @@
    ],
    "callEdges": 5298,
    "importEdges": 453,
-   "analyzedAt": "2026-12-04T20:33:54.037Z",
-   "ms": 3381
+   "analyzedAt": "2026-12-04T20:47:19.338Z",
+   "ms": 3000
   },
   "license": "GPL-3.0",
   "url": "https://github.com/SolutionsAsService/windirstat",
@@ -206,8 +206,8 @@
    ],
    "callEdges": 658,
    "importEdges": 362,
-   "analyzedAt": "2026-12-04T20:33:55.368Z",
-   "ms": 1235
+   "analyzedAt": "2026-12-04T20:47:20.331Z",
+   "ms": 898
   },
   "license": "Apache-2.0",
   "url": "https://github.com/SolutionsAsService/supabase-mcp",
@@ -248,8 +248,8 @@
    ],
    "callEdges": 756,
    "importEdges": 107,
-   "analyzedAt": "2026-12-04T20:33:56.008Z",
-   "ms": 595
+   "analyzedAt": "2026-12-04T20:47:20.891Z",
+   "ms": 521
   },
   "license": "MIT",
   "url": "https://github.com/SolutionsAsService/postgres-mcp",
@@ -284,8 +284,8 @@
    ],
    "callEdges": 3793,
    "importEdges": 453,
-   "analyzedAt": "2026-12-04T20:33:57.078Z",
-   "ms": 1006
+   "analyzedAt": "2026-12-04T20:47:21.936Z",
+   "ms": 964
   },
   "license": "MIT OR Apache-2.0",
   "url": "https://github.com/SolutionsAsService/iroh",
@@ -332,8 +332,8 @@
    ],
    "callEdges": 6117,
    "importEdges": 284,
-   "analyzedAt": "2026-12-04T20:33:59.480Z",
-   "ms": 2211
+   "analyzedAt": "2026-12-04T20:47:24.529Z",
+   "ms": 2404
   },
   "license": "Apache-2.0",
   "url": "https://github.com/SolutionsAsService/laboon",
@@ -386,8 +386,8 @@
    ],
    "callEdges": 7858,
    "importEdges": 6,
-   "analyzedAt": "2026-12-04T20:34:03.223Z",
-   "ms": 3595
+   "analyzedAt": "2026-12-04T20:47:28.633Z",
+   "ms": 3941
   },
   "license": "BSD-2-Clause",
   "url": "https://github.com/SolutionsAsService/nginx",

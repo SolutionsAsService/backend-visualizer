@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { analyzeDir } from '../core/node.js';
+import { forceSimulation, forceLink, forceManyBody, forceCollide, forceX, forceY } from 'd3-force';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'web', 'public', 'data');
@@ -59,6 +60,29 @@ const hero = {
   health: { score: m.diagnostics.score.value, cycles: m.diagnostics.cycles.length, orphans: m.diagnostics.orphans.length, big: m.diagnostics.largeModules.length, importConf: m.diagnostics.confidence.imports, callConf: m.diagnostics.confidence.callsRatio },
   atlas: { files: S.m.stats.files, lines: S.m.stats.lines, functions: S.m.stats.functions, commit: selfCommit },
 };
+
+// ---- scan: the most connected functions of the sample, laid out once at build time (deterministic), for the landing plate ----------
+const testFile = new Set(m.files.filter((f) => f.test).map((f) => f.path));
+const fnSyms = m.symbols.filter((x) => (x.kind === 'function' || x.kind === 'method') && !testFile.has(x.file));
+const fnSet = new Set(fnSyms.map((x) => x.id)); const deg = new Map(), fin = new Map(); const callEdges = m.edges.filter((e) => e.type === 'CALLS' && e.s !== e.t && fnSet.has(e.s) && fnSet.has(e.t));
+for (const e of callEdges) { deg.set(e.s, (deg.get(e.s) || 0) + 1); deg.set(e.t, (deg.get(e.t) || 0) + 1); fin.set(e.t, (fin.get(e.t) || 0) + 1); }
+const top = fnSyms.filter((x) => deg.has(x.id)).sort((a, b) => deg.get(b.id) - deg.get(a.id) || (a.id < b.id ? -1 : 1)).slice(0, 260);
+const pathSet = new Set([root]); for (const k of trace.kids) { pathSet.add(k.id); for (const kk of k.kids) pathSet.add(kk.id); }
+for (const id of pathSet) if (!top.find((x) => x.id === id) && symById.get(id)) top.push(symById.get(id));
+const compIdx = new Map(m.components.map((c, i) => [c.key, i])); const fcomp = new Map(m.files.map((f) => [f.path, f.component]));
+const sn = top.map((x, i) => ({ id: x.id, name: x.name, c: compIdx.get(fcomp.get(x.file)) ?? 0, fi: fin.get(x.id) || 0, d: deg.get(x.id) || 0, path: pathSet.has(x.id), x: Math.cos(i * 2.4) * (10 + i), y: Math.sin(i * 2.4) * (10 + i) }));
+const sIdx = new Map(sn.map((x, i) => [x.id, i])); const sl = [];
+for (const e of callEdges) if (sIdx.has(e.s) && sIdx.has(e.t)) sl.push({ source: sIdx.get(e.s), target: sIdx.get(e.t), path: pathSet.has(e.s) && pathSet.has(e.t) });
+const sim = forceSimulation(sn).randomSource(() => 0.5).force('link', forceLink(sl).distance(22).strength(0.45)).force('charge', forceManyBody().strength(-30)).force('collide', forceCollide((d) => 3 + Math.sqrt(d.fi) * 1.6)).force('x', forceX(0).strength(0.05)).force('y', forceY(0).strength(0.07)).stop();
+for (let i = 0; i < 320; i++) sim.tick();
+const xs = sn.map((d) => d.x), ys = sn.map((d) => d.y); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+hero.scan = { total: fnSyms.length, edges: callEdges.length, shown: sn.length, root: symById.get(root).name,
+  nodes: sn.map((d) => ({ i: sIdx.get(d.id), name: d.name, c: d.c, fi: d.fi, d: d.d, path: d.path, x: +((d.x - x0) / (x1 - x0)).toFixed(4), y: +((d.y - y0) / (y1 - y0)).toFixed(4) })),
+  links: sl.map((l) => [l.source.index ?? l.source, l.target.index ?? l.target, l.path ? 1 : 0]) };
+// complexity pulse: the largest cyclomatic complexity per bucket of functions, in file then line order (a real signal of the code, not decoration)
+const ordered = fnSyms.slice().sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line)); const B = 4; const pulse = [];
+for (let i = 0; i < ordered.length; i += B) pulse.push(Math.max(...ordered.slice(i, i + B).map((x) => x.cx || 1)));
+hero.pulse = { values: pulse, buckets: B, max: Math.max(...pulse), functions: ordered.length };
 await fs.writeFile(path.join(OUT, 'hero.json'), JSON.stringify(hero, null, 1));
 // ---- examples: open-source repositories from the owner's profile, analysed by the same analyzer -------------------------------
 // Each is a shallow clone in .samples/<dir>. Source text is bundled (licences below permit it) up to a byte budget, smallest files first.

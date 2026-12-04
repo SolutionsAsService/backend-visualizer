@@ -12,6 +12,9 @@
 - Analyzer fixes from the examples: imports resolving to non-source files no longer crash; a folder holding at least 75% of a 40+ file repo is split by its next directory level.
 - Not covered by examples: Java, C#, PHP, Ruby (no suitable licensed fork picked); GAP (5,205 files) exceeds the 4,000-file cap.
 
+- Anatomy view (every function a node, sized by fan-in, coloured by component, evidence by line style) and Trace view (an entry followed in call order with file:line, evidence, data stores and env vars touched, source beside each step), added 2026-12-04. The landing plate leads with a 430-function scan of the sample and a complexity pulse; both are computed at build time.
+- Palette changed from nautical chart colours to a patient-monitor/antiseptic-dye set on monitor-black and surgical-drape grounds (`scripts/palette.py`: min dE76 31.9 night, 32.2 day).
+
 ## Not built (stated plainly on the site)
 AI architect, runtime/OpenTelemetry, DB schema/ERD, data-flow tracing, GraphQL/gRPC, server-side git clone, Perl/SQL parsing (counted only), cross-file FastAPI `include_router` prefixes. Call edges are name-based, so ambiguous ones are marked inferred.
 
@@ -22,6 +25,5 @@ AI architect, runtime/OpenTelemetry, DB schema/ERD, data-flow tracing, GraphQL/g
 - `site/` is committed; deploy has no build step.
 
 ## Open
-- Hero "break" (S4 push) not implemented.
 - Mobile floor tool (`check_floor.py`) could not run here (missing measure.py): floors were measured by `scripts/shots.cjs` only (375/390 widths, no sideways scroll, plate bottom 792 < 812).
 - Day-zone text contrast for some hues below 4.5:1.

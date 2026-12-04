@@ -33,11 +33,11 @@ const langs = [
       <div class="wrap">
         <div class="hero-head">
           <div>
-            <p class="kicker">Self-hosted codebase intelligence</p>
-            <h1>See the backend your code really has.</h1>
+            <p class="kicker">Codebase anatomy · self-hosted</p>
+            <h1>Open the code. See how it runs.</h1>
           </div>
           <div class="hero-side">
-            <p>ATLAS reads a repository with Tree-sitter and charts what is there: components, calls, routes, data. Every line says how sure it is.</p>
+            <p>ATLAS dissects a repository with Tree-sitter: every function a node, every call a line, a request followed from route to data. Every line says how sure it is.</p>
             <p class="cta"><a class="btn" href="/app/">Open workbench</a><a class="btn ghost" href="/download/">Download</a></p>
           </div>
         </div>

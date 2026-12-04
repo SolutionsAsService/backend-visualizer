@@ -107,7 +107,7 @@ const key = (e, n) => { if (e.key === 'Enter') emit('open', n.id); else if (e.ke
 </template>
 
 <style>
-.graph { width: 100%; height: 100%; display: block; touch-action: none; background: radial-gradient(circle at 50% 40%, #0a1b2c, var(--bg)); cursor: grab; }
+.graph { width: 100%; height: 100%; display: block; touch-action: none; background: radial-gradient(circle at 50% 40%, #0a2227, var(--bg)); cursor: grab; }
 .graph:active { cursor: grabbing; }
 .gnode { cursor: pointer; outline: none; transition: opacity .15s; }
 .gnode.dim { opacity: .2; }

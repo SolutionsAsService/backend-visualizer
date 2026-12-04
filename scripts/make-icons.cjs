@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const { spawn } = require('node:chil
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 512, height: 512 } }); const p = await ctx.newPage();
   for (const [name, size, pad] of [['icon-192.png', 192, 0], ['icon-512.png', 512, 0], ['icon-maskable-512.png', 512, 0.18]]) {
     await p.setViewportSize({ width: size, height: size });
-    await p.setContent(`<body style="margin:0;background:#06121e;display:grid;place-items:center;height:100vh"><div style="width:${size * (1 - pad * 2)}px;height:${size * (1 - pad * 2)}px">${svg.replace('<svg ', '<svg width="100%" height="100%" ')}</div></body>`);
+    await p.setContent(`<body style="margin:0;background:#030d0f;display:grid;place-items:center;height:100vh"><div style="width:${size * (1 - pad * 2)}px;height:${size * (1 - pad * 2)}px">${svg.replace('<svg ', '<svg width="100%" height="100%" ')}</div></body>`);
     await p.screenshot({ path: path.join(icons, name) });
   }
   const srv = spawn('node', [path.join(root, 'server/atlas.mjs'), 'serve', '--no-open', '--port', '4793', root], { stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 1500));

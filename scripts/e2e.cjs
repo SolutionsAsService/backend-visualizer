@@ -32,6 +32,13 @@ const results = []; const ok = (n, c, d = '') => { results.push({ n, ok: !!c, d 
   // 4. bad GitHub input gives a readable error, not a crash
   const p4 = await ctx.newPage(); await p4.goto('http://127.0.0.1:4794/app/'); await p4.waitForSelector('#ghurl'); await p4.fill('#ghurl', 'https://example.com/not-github'); await p4.press('#ghurl', 'Enter'); await p4.waitForSelector('.err', { timeout: 8000 });
   ok('bad GitHub URL shows an error', /GitHub URL/.test(await p4.locator('.err').innerText()));
+  // 4b. anatomy and trace on a bundled example: many function nodes, and an ordered call trace with source beside it
+  const p6 = await ctx.newPage(); p6.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+  await p6.goto('http://127.0.0.1:4794/app/#/anatomy?s=fastapi-template'); await p6.waitForSelector('.gnode', { timeout: 30000 }); await p6.waitForTimeout(800);
+  const gn = await p6.locator('.gnode').count(); ok('anatomy draws a dense function graph', gn >= 150, gn + ' nodes');
+  await p6.goto('http://127.0.0.1:4794/app/#/trace?s=fastapi-template'); await p6.waitForSelector('.step', { timeout: 15000 });
+  const st = await p6.locator('.step').count(); ok('trace lists ordered call steps', st >= 3, st + ' steps');
+  ok('trace shows source beside the step', (await p6.locator('.specimen .code, .specimen .empty, .specimen p').count()) > 0);
   // 5. download from the page
   const p5 = await ctx.newPage(); await p5.goto('http://127.0.0.1:4794/download/'); await p5.waitForSelector('a.btn[download]');
   const [dl] = await Promise.all([p5.waitForEvent('download'), p5.click('a.btn[download]')]); const f = await dl.path(); ok('download link serves the zip', fs.statSync(f).size > 1_000_000, fs.statSync(f).size + ' bytes');
