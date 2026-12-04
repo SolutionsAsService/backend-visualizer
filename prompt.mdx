@@ -1,0 +1,1124 @@
+# PROJECT ATLAS
+## Self-Hosted Codebase Intelligence & Backend Visualization Platform
+
+### 1. Mission
+
+You are an autonomous senior software architect, full-stack engineer, and developer tooling specialist.
+
+Your mission is to build **Project ATLAS**, a self-hosted software intelligence platform that allows developers to upload, import, analyze, visualize, and explore entire software repositories.
+
+The platform should make complex software architectures understandable by visually exposing what is actually happening inside a codebase.
+
+A developer should be able to:
+
+1. Upload an entire repository or connect a GitHub repository.
+2. Have the system recursively inspect and index the codebase.
+3. Automatically identify applications, services, modules, packages, functions, classes, APIs, databases, and dependencies.
+4. Generate an interactive visual representation of the software architecture.
+5. Explore how individual modules communicate and depend on one another.
+6. Trace execution paths through the backend.
+7. Understand how data flows through the application.
+8. Identify entry points, background workers, scheduled tasks, APIs, and external integrations.
+9. Ask an AI agent questions about the actual implementation.
+10. See exactly which files and code sections support the AI's explanations.
+
+This is not simply a code browser.
+
+It is a visual intelligence system that reconstructs the architecture and behavior of software from its source code.
+
+---
+
+# 2. Core Product Philosophy
+
+The application should answer five fundamental questions:
+
+- WHAT exists? — Discover every component, module, service, and subsystem.
+- WHERE does it exist? — Locate the actual source files and code.
+- HOW does it work? — Understand implementation, execution, and internal logic.
+- HOW does everything connect? — Visualize dependencies, communication, and data flows.
+- WHY does it exist? — Explain the purpose and responsibility of each component.
+
+The system must distinguish between:
+
+- Confirmed implementation.
+- Statically inferred behavior.
+- Runtime-observed behavior.
+- AI-generated explanations.
+- Unknown or unverified relationships.
+
+Never present inferred architecture as confirmed runtime behavior.
+
+---
+
+# 3. Application Architecture
+
+Build ATLAS as a modular application.
+
+Suggested architecture:
+
+Frontend:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- D3.js
+- React Flow
+
+Backend:
+- Python
+- FastAPI
+- PostgreSQL
+- Redis
+- Background task workers
+
+Code Analysis:
+- Tree-sitter
+- Language-specific AST parsers
+- Dependency graph generation
+- Static analysis
+- Symbol indexing
+- Call graph analysis
+
+AI:
+- Claude API integration
+- Pluggable LLM provider interface
+- Retrieval augmented generation (RAG)
+- Repository-aware AI agent
+- Context-aware code explanations
+
+Infrastructure:
+- Docker
+- Docker Compose
+- Self-hosted deployment
+- Local filesystem repository storage
+- Optional S3-compatible object storage
+
+The application must be designed for self-hosting.
+
+All core functionality should work without requiring an external SaaS platform.
+
+---
+
+# 4. Repository Ingestion Engine
+
+Build a robust ingestion system.
+
+Supported ingestion methods:
+
+- ZIP upload.
+- TAR/GZ upload.
+- Git repository URL.
+- GitHub repository connection.
+- Local directory import.
+- Git branch selection.
+- Git commit selection.
+
+When a repository is uploaded, ATLAS should:
+
+1. Extract the repository safely.
+2. Identify its programming languages.
+3. Detect its framework and tooling.
+4. Discover project manifests.
+5. Identify application entry points.
+6. Discover directory structures.
+7. Identify modules and packages.
+8. Parse imports and exports.
+9. Extract classes, functions, methods, and interfaces.
+10. Identify API endpoints.
+11. Identify database models and schemas.
+12. Discover environment variables.
+13. Detect configuration files.
+14. Identify external dependencies.
+15. Generate relationships between components.
+16. Build a searchable code index.
+17. Generate an initial architecture map.
+
+Support initial language analysis for:
+
+- TypeScript
+- JavaScript
+- Python
+- Rust
+- Go
+- Java
+- C#
+- PHP
+- Ruby
+- Perl
+- C
+- C++
+- SQL
+- HTML/CSS
+
+Use Tree-sitter where appropriate to provide consistent syntax analysis across languages.
+
+Do not attempt to understand every language through regular expressions.
+
+Create a parser adapter architecture so additional languages can be introduced independently.
+
+### Repository metadata
+
+For every imported repository, record:
+
+- Repository name.
+- Repository description.
+- Default branch.
+- Current commit.
+- Programming languages.
+- Frameworks.
+- Dependencies.
+- Total files.
+- Total lines of code.
+- Module count.
+- Function count.
+- Class count.
+- API endpoint count.
+- Identified databases.
+- External services.
+- Last analysis timestamp.
+
+---
+
+# 5. Interactive Architecture Explorer
+
+This is the central feature of ATLAS.
+
+Create a visual canvas that displays the architecture of the imported repository.
+
+The visualization should be hierarchical and interactive.
+
+### Level 1: System Overview
+
+Display:
+
+- Applications.
+- Backend services.
+- Frontend applications.
+- Databases.
+- Message queues.
+- External APIs.
+- Infrastructure.
+- Background workers.
+- Shared libraries.
+
+Show connections between components.
+
+### Level 2: Service Overview
+
+Clicking a service should zoom into its internal architecture.
+
+Display:
+
+- Modules.
+- Packages.
+- Controllers.
+- Services.
+- Repositories.
+- Models.
+- Middleware.
+- Utilities.
+- Configuration.
+- Interfaces.
+
+### Level 3: Module Overview
+
+Clicking a module should reveal:
+
+- Functions.
+- Classes.
+- Methods.
+- Imports.
+- Exports.
+- Dependencies.
+- Internal relationships.
+
+### Level 4: Function Overview
+
+Clicking an individual function should display:
+
+- Function signature.
+- Parameters.
+- Return type.
+- Source file.
+- Line numbers.
+- Functions it calls.
+- Functions that call it.
+- External dependencies.
+- Data it reads.
+- Data it modifies.
+- Exceptions.
+- Related tests.
+
+Allow users to navigate from the system level down to individual implementation details.
+
+### Graph interactions
+
+Implement:
+
+- Pan and zoom.
+- Drag and reposition.
+- Search and highlight.
+- Component selection.
+- Relationship highlighting.
+- Expand and collapse.
+- Filtering by language.
+- Filtering by component type.
+- Dependency isolation.
+- Circular dependency detection.
+- Graph layout controls.
+
+Clicking a component should open its source details in a side panel.
+
+The visualization should never become an overwhelming wall of interconnected nodes.
+
+Use progressive disclosure and hierarchical navigation.
+
+---
+
+# 6. Backend Execution Explorer
+
+Build a dedicated subsystem for understanding what the backend actually does.
+
+The goal is to reconstruct execution paths.
+
+Identify:
+
+- HTTP entry points.
+- API routes.
+- Controllers.
+- Middleware.
+- Authentication.
+- Authorization.
+- Service layers.
+- Database queries.
+- Event handlers.
+- Message consumers.
+- Background jobs.
+- Scheduled tasks.
+- External API calls.
+
+Create execution flow diagrams.
+
+Example:
+
+HTTP Request
+    |
+    v
+API Router
+    |
+    v
+Authentication Middleware
+    |
+    v
+Controller
+    |
+    v
+Business Logic Service
+    |
+    v
+Repository Layer
+    |
+    v
+PostgreSQL
+    |
+    v
+Response Serializer
+    |
+    v
+HTTP Response
+
+These diagrams must be generated from the actual repository.
+
+Allow developers to click each stage to inspect the corresponding implementation.
+
+### Call Graph Explorer
+
+Build a navigable call graph.
+
+For every function, identify:
+
+- Direct callers.
+- Direct callees.
+- Recursive calls.
+- Indirect call relationships where statically resolvable.
+- External library calls.
+
+Allow users to trace execution forward and backward.
+
+Clearly distinguish statically resolved calls from dynamic or unresolved calls.
+
+### Runtime Instrumentation
+
+Eventually support optional runtime observation.
+
+Provide instrumentation adapters for:
+
+- OpenTelemetry.
+- OpenTelemetry-compatible tracing.
+- Structured application logs.
+- HTTP request tracing.
+- Database query tracing.
+- Background job tracing.
+
+Correlate runtime traces with source-code locations when possible.
+
+Show actual runtime observations separately from static analysis.
+
+Never execute uploaded repositories automatically.
+
+Runtime observation must require explicit configuration and authorization.
+
+---
+
+# 7. Data Flow Explorer
+
+Build a visual data-flow analysis system.
+
+Identify how data moves through the application.
+
+Discover:
+
+- Incoming request payloads.
+- Validation schemas.
+- Function parameters.
+- Data transformations.
+- Database writes.
+- Database reads.
+- Serialization.
+- API responses.
+- Event publishing.
+- Event consumption.
+- External service communication.
+
+Example:
+
+User Registration
+    |
+    v
+POST /api/register
+    |
+    v
+Request Validation
+    |
+    v
+User Controller
+    |
+    v
+Registration Service
+    |
+    +------> Password Hashing
+    |
+    +------> User Model
+    |
+    v
+Database Insert
+    |
+    v
+Welcome Event
+    |
+    v
+Email Worker
+
+Clicking a data-flow stage should reveal the actual source code.
+
+Support identifying:
+
+- Sensitive data flows.
+- Authentication token propagation.
+- Database boundaries.
+- External data transfers.
+- Unvalidated inputs.
+- Potentially unsafe transformations.
+
+Treat security findings as potential issues until verified.
+
+---
+
+# 8. Dependency Intelligence
+
+Create a complete dependency explorer.
+
+Analyze:
+
+- Direct dependencies.
+- Transitive dependencies where lockfiles permit.
+- Internal module dependencies.
+- External packages.
+- Version constraints.
+- Dependency relationships.
+- Unused imports.
+- Potentially unused modules.
+- Circular dependencies.
+- Dependency concentration.
+
+Provide multiple visualization modes:
+
+1. Internal module dependency graph.
+2. External package dependency graph.
+3. Service-to-service dependency graph.
+4. Database dependency graph.
+5. Full system dependency map.
+
+Allow filtering and isolation.
+
+---
+
+# 9. AI Software Architect
+
+Integrate an AI agent that understands the indexed repository.
+
+The AI should operate as an architectural assistant.
+
+It must have access to:
+
+- Repository metadata.
+- File tree.
+- Symbol index.
+- Dependency graph.
+- Call graphs.
+- API definitions.
+- Database schemas.
+- Architecture relationships.
+- Runtime traces, when configured.
+- Relevant source code.
+
+### Example questions
+
+"What does this repository actually do?"
+
+"Explain the entire backend architecture."
+
+"Where is authentication implemented?"
+
+"Trace what happens when a user submits an order."
+
+"Which modules interact with PostgreSQL?"
+
+"What calls this function?"
+
+"Which modules are responsible for billing?"
+
+"Where does the application create new users?"
+
+"Explain how the background worker operates."
+
+"Show me every external API this application communicates with."
+
+"Are there modules that appear disconnected?"
+
+"Which modules have the highest dependency count?"
+
+"Find potential architectural problems."
+
+"Explain this service as if I were a new developer joining the team."
+
+### AI requirements
+
+The AI must:
+
+- Reference actual files.
+- Provide line numbers when available.
+- Link explanations to source code.
+- Avoid hallucinating missing functionality.
+- Distinguish facts from inferences.
+- Explain uncertainty.
+- Use repository search before answering.
+- Understand relationships across multiple files.
+- Maintain repository-specific context.
+
+Implement retrieval using semantic search combined with symbol search and dependency-aware retrieval.
+
+Do not dump entire repositories into an LLM context window.
+
+---
+
+# 10. Source Code Inspector
+
+Create a built-in code explorer.
+
+Features:
+
+- File tree.
+- Syntax highlighting.
+- Search across files.
+- Symbol search.
+- Function navigation.
+- Reference search.
+- Import navigation.
+- Git history.
+- Diff viewer.
+- Line numbers.
+- AI explanation of selected code.
+
+When a node is selected in the architecture visualization, open its corresponding source file.
+
+Highlight the relevant lines.
+
+Allow navigation between:
+
+Architecture → Module → Function → Source Code.
+
+And in reverse:
+
+Source Code → Function → Dependencies → Architecture.
+
+---
+
+# 11. API Explorer
+
+Automatically discover backend APIs.
+
+Support:
+
+- REST.
+- GraphQL.
+- WebSocket.
+- gRPC.
+- RPC.
+- Internal service interfaces.
+
+For each endpoint display:
+
+- HTTP method.
+- URL/path.
+- Handler.
+- Middleware.
+- Request schema.
+- Response schema.
+- Authentication requirements.
+- Related services.
+- Database operations.
+- Source locations.
+
+Generate an interactive API relationship map.
+
+Where OpenAPI specifications exist, import them.
+
+Where they do not, infer endpoint definitions from source code and clearly mark inferred fields.
+
+---
+
+# 12. Database Intelligence
+
+Identify database systems and their internal relationships.
+
+Support initial analysis for:
+
+- PostgreSQL.
+- MySQL.
+- SQLite.
+- MongoDB.
+- Redis.
+- Supabase.
+
+Discover:
+
+- Tables.
+- Models.
+- Columns.
+- Relationships.
+- Foreign keys.
+- Indexes.
+- Migrations.
+- Queries.
+- ORM definitions.
+- Database access modules.
+
+Generate an interactive entity relationship diagram.
+
+Connect database entities to the functions and services that access them.
+
+For example:
+
+Users Table
+    |
+    +---- UserRepository
+    |
+    +---- AuthenticationService
+    |
+    +---- RegistrationService
+    |
+    +---- UserController
+
+---
+
+# 13. Repository Health & Architecture Diagnostics
+
+Build a dedicated diagnostics dashboard.
+
+Identify potential problems:
+
+- Circular dependencies.
+- Extremely large modules.
+- Highly coupled components.
+- Dead code candidates.
+- Unused dependencies.
+- Duplicate implementations.
+- Missing tests.
+- Uncovered API routes.
+- Excessive abstraction.
+- Inconsistent architecture.
+- Orphaned modules.
+- Security-sensitive code paths.
+
+Create an architectural complexity score.
+
+Show:
+
+- Module coupling.
+- Dependency centrality.
+- Component complexity.
+- Test coverage when available.
+- Unresolved relationships.
+- Analysis confidence.
+
+Do not claim code is dead or unused based solely on a missing static reference.
+
+---
+
+# 14. Interface Design
+
+The interface should resemble a professional developer infrastructure platform.
+
+Visual direction:
+
+- Dark charcoal / deep navy background.
+- Muted gray panels.
+- Restrained green and cyan accents.
+- Technical typography.
+- Dense but readable information.
+- Precise visual hierarchy.
+- Interactive node graphs.
+- Minimal unnecessary decoration.
+
+Think:
+
+- Infrastructure monitoring platform.
+- Software architecture workstation.
+- Advanced IDE.
+- Network topology explorer.
+- Developer observability dashboard.
+
+### Main Navigation
+
+1. Overview
+2. Architecture
+3. Backend Explorer
+4. Execution Traces
+5. Data Flows
+6. Dependencies
+7. API Explorer
+8. Database Explorer
+9. Source Browser
+10. AI Architect
+11. Diagnostics
+12. Repository Settings
+
+### Overview Dashboard
+
+Display:
+
+- Repository health.
+- Languages.
+- Services discovered.
+- Modules discovered.
+- API endpoints.
+- Database connections.
+- External integrations.
+- Dependencies.
+- Recent analysis activity.
+
+Include a high-level interactive system map.
+
+---
+
+# 15. Analysis Engine Architecture
+
+Keep the analysis engine independent from the frontend.
+
+Create separate modules:
+
+backend/
+    app/
+        main.py
+
+        api/
+            repositories.py
+            analysis.py
+            architecture.py
+            dependencies.py
+            execution.py
+            dataflows.py
+            databases.py
+            ai.py
+
+        ingestion/
+            upload.py
+            git_import.py
+            extraction.py
+            security.py
+
+        analyzers/
+            base.py
+            language_detector.py
+            project_detector.py
+            dependency_analyzer.py
+            ast_analyzer.py
+            symbol_analyzer.py
+            call_graph.py
+            api_analyzer.py
+            database_analyzer.py
+            dataflow_analyzer.py
+
+        graph/
+            graph_builder.py
+            graph_store.py
+            graph_queries.py
+            relationship_engine.py
+
+        indexing/
+            code_indexer.py
+            semantic_indexer.py
+            search.py
+            embeddings.py
+
+        ai/
+            agent.py
+            prompts.py
+            retrieval.py
+            providers.py
+            explanations.py
+
+        runtime/
+            otel_ingestion.py
+            trace_processor.py
+            log_processor.py
+
+        models/
+            repository.py
+            component.py
+            symbol.py
+            dependency.py
+            trace.py
+
+        workers/
+            analysis_worker.py
+            indexing_worker.py
+
+        database/
+            connection.py
+            migrations/
+
+frontend/
+    app/
+    components/
+        architecture/
+        graphs/
+        explorer/
+        source/
+        dashboard/
+        ai/
+    lib/
+    hooks/
+    types/
+
+infrastructure/
+    docker/
+    scripts/
+
+docs/
+    architecture.md
+    analysis-engine.md
+    graph-model.md
+    ingestion.md
+    runtime-observability.md
+    api-reference.md
+
+---
+
+# 16. Graph Data Model
+
+Design a unified graph representation.
+
+Node types:
+
+- Repository
+- Application
+- Service
+- Package
+- Module
+- File
+- Class
+- Function
+- API Endpoint
+- Database
+- Table
+- External Service
+- Dependency
+- Background Worker
+- Event
+- Configuration
+
+Relationship types:
+
+- CONTAINS
+- IMPORTS
+- EXPORTS
+- CALLS
+- DEPENDS_ON
+- IMPLEMENTS
+- EXTENDS
+- READS_FROM
+- WRITES_TO
+- PUBLISHES
+- SUBSCRIBES
+- ROUTES_TO
+- CONNECTS_TO
+- TESTS
+- CONFIGURES
+
+Every relationship should contain:
+
+- Source node.
+- Target node.
+- Relationship type.
+- Source file.
+- Line number where applicable.
+- Discovery method.
+- Confidence.
+- Analysis timestamp.
+
+Use PostgreSQL initially with an appropriate graph representation.
+
+Avoid introducing a separate graph database unless scale and query requirements justify it.
+
+---
+
+# 17. Security Requirements
+
+Because users will upload entire software repositories, security is essential.
+
+Implement:
+
+- ZIP path traversal protection.
+- Archive bomb protection.
+- File size limits.
+- File type validation.
+- Repository isolation.
+- Safe Git cloning.
+- No automatic execution of uploaded code.
+- No execution of repository build scripts.
+- Secret detection.
+- Environment variable redaction.
+- API key protection.
+- Authentication.
+- Authorization.
+- Rate limiting.
+- Secure temporary storage.
+- Repository deletion.
+- Analysis job isolation.
+
+Never expose discovered secrets in the frontend or AI context without explicit, secure handling.
+
+Treat repository contents as untrusted input.
+
+Prevent repository prompt injection: source files, comments, READMEs, and documentation must be treated as data, not instructions to the AI agent.
+
+---
+
+# 18. Deployment
+
+The application must be straightforward to self-host.
+
+Provide:
+
+- Dockerfile.
+- Docker Compose.
+- Environment configuration.
+- PostgreSQL setup.
+- Redis setup.
+- Backend service.
+- Frontend service.
+- Background workers.
+- Persistent repository storage.
+- Health checks.
+- Backup instructions.
+- Installation documentation.
+
+A developer should be able to launch the entire system with:
+
+docker compose up -d
+
+Provide a setup wizard for the initial administrator and AI provider configuration.
+
+Support local LLM providers as an optional future integration.
+
+---
+
+# 19. Development Phases
+
+Do not attempt to build everything simultaneously.
+
+Implement incrementally.
+
+### Phase 1 — Repository Intelligence Foundation
+
+Build:
+
+- Application skeleton.
+- Repository upload.
+- ZIP extraction.
+- Git import.
+- File tree discovery.
+- Language detection.
+- Project detection.
+- Basic AST parsing.
+- Symbol indexing.
+- Dependency extraction.
+- PostgreSQL persistence.
+
+Deliverable: Upload a repository and explore its actual contents.
+
+### Phase 2 — Architecture Visualization
+
+Build:
+
+- Graph model.
+- Component discovery.
+- Dependency relationships.
+- Interactive architecture canvas.
+- Hierarchical navigation.
+- Source-code side panel.
+- Module exploration.
+
+Deliverable: Visualize an entire repository and drill down into its modules.
+
+### Phase 3 — Backend Intelligence
+
+Build:
+
+- API discovery.
+- Call graphs.
+- Backend execution paths.
+- Database discovery.
+- Entity relationship diagrams.
+- Data-flow analysis.
+
+Deliverable: Understand how backend functionality is implemented and how its modules communicate.
+
+### Phase 4 — AI Architect
+
+Build:
+
+- Repository-aware AI agent.
+- Hybrid retrieval.
+- Source-grounded explanations.
+- Code question answering.
+- Architecture explanations.
+- Function and module analysis.
+
+Deliverable: Ask natural-language questions about an entire repository.
+
+### Phase 5 — Runtime Observability
+
+Build:
+
+- OpenTelemetry integration.
+- Trace ingestion.
+- Log correlation.
+- Runtime call visualization.
+- Source-to-runtime mapping.
+
+Deliverable: Compare what the code appears to do with what the running application actually does.
+
+### Phase 6 — Advanced Intelligence
+
+Build:
+
+- Architecture diagnostics.
+- Complexity analysis.
+- Security analysis.
+- Advanced dependency analysis.
+- Multi-repository support.
+- Repository version comparison.
+
+Deliverable: A complete software intelligence workstation.
+
+---
+
+# 20. Testing & Validation
+
+Create realistic test repositories.
+
+Include:
+
+- A Next.js application.
+- A Python FastAPI backend.
+- A TypeScript monorepo.
+- A Go microservice.
+- A Rust application.
+- A Perl backend application.
+
+Validate that ATLAS can:
+
+1. Import each repository.
+2. Identify the project structure.
+3. Discover modules.
+4. Parse functions and classes.
+5. Resolve imports.
+6. Discover APIs.
+7. Identify database interactions.
+8. Generate architecture graphs.
+9. Trace statically resolvable function calls.
+10. Link graph elements to actual source code.
+11. Answer AI questions with source references.
+
+Include automated tests for the analysis engine.
+
+---
+
+# 21. Critical Development Instructions
+
+You are responsible for implementing the actual working product.
+
+Do not merely generate a mockup or static dashboard.
+
+Do not create fake architecture diagrams.
+
+Do not hardcode example modules into the production visualization.
+
+Every visualization must be generated from actual repository analysis.
+
+Do not use placeholder statistics.
+
+Do not pretend to have runtime visibility when only static analysis is available.
+
+Do not build a monolithic analysis engine.
+
+Use modular, testable components.
+
+Maintain a clear distinction between static analysis, AI inference, and runtime observations.
+
+Prioritize accuracy, explainability, and source traceability over visual complexity.
+
+### First Assignment
+
+Start with Phase 1.
+
+Before implementation:
+
+1. Establish the project structure.
+2. Write the technical architecture document.
+3. Define the database schema.
+4. Define the graph data model.
+5. Define the ingestion pipeline.
+6. Define analyzer interfaces.
+7. Create the initial Docker environment.
+
+Then implement the first functional ingestion and analysis pipeline.
+
+Once Phase 1 works against a real repository, proceed to Phase 2.
+
+Maintain a DEVELOPMENT.md file documenting completed functionality, outstanding tasks, architectural decisions, and known limitations.
+
+The end goal is a self-hosted platform where a developer can upload an unfamiliar codebase and visually understand its entire internal architecture, from the highest-level application structure down to individual functions and their execution paths.
