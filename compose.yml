@@ -1,0 +1,9 @@
+services:
+  atlas:
+    build: .
+    ports: ["127.0.0.1:4777:4777"]
+    volumes:
+      - ${ATLAS_REPOS:-./repos}:/repos:ro
+      - atlas-cache:/home/node/.atlas
+volumes:
+  atlas-cache:

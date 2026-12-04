@@ -1,0 +1,302 @@
+{
+ "repo": {
+  "name": "full-stack-fastapi-template",
+  "commit": "856b271",
+  "license": "MIT",
+  "url": "https://github.com/fastapi/full-stack-fastapi-template"
+ },
+ "stats": {
+  "files": 157,
+  "lines": 14387,
+  "components": 5,
+  "functions": 515,
+  "classes": 64,
+  "endpoints": 23,
+  "databases": 1,
+  "externalServices": 2,
+  "dependencies": 49,
+  "importedPackages": 49,
+  "languages": [
+   {
+    "name": "TypeScript",
+    "files": 109,
+    "lines": 11310,
+    "parsed": true
+   },
+   {
+    "name": "Python",
+    "files": 43,
+    "lines": 2934,
+    "parsed": true
+   },
+   {
+    "name": "CSS",
+    "files": 1,
+    "lines": 125,
+    "parsed": true
+   },
+   {
+    "name": "HTML",
+    "files": 4,
+    "lines": 18,
+    "parsed": true
+   }
+  ],
+  "callEdges": 412,
+  "importEdges": 344,
+  "analyzedAt": "2026-12-04T20:19:30.018Z",
+  "ms": 2862
+ },
+ "comps": [
+  {
+   "key": "frontend",
+   "name": "frontend",
+   "files": 103,
+   "lines": 11054,
+   "symbols": 405,
+   "langs": {
+    "html": 15,
+    "typescript": 4718,
+    "tsx": 6196,
+    "css": 125
+   }
+  },
+  {
+   "key": "backend",
+   "name": "app",
+   "files": 43,
+   "lines": 2711,
+   "symbols": 155,
+   "langs": {
+    "python": 2708,
+    "html": 3
+   }
+  },
+  {
+   "key": "packages/react-email",
+   "name": "emails",
+   "files": 8,
+   "lines": 396,
+   "symbols": 9,
+   "langs": {
+    "tsx": 396
+   }
+  },
+  {
+   "key": "scripts",
+   "name": "scripts",
+   "files": 2,
+   "lines": 217,
+   "symbols": 10,
+   "langs": {
+    "python": 217
+   }
+  },
+  {
+   "key": "hooks",
+   "name": "hooks",
+   "files": 1,
+   "lines": 9,
+   "symbols": 0,
+   "langs": {
+    "python": 9
+   }
+  }
+ ],
+ "links": [],
+ "trace": {
+  "root": {
+   "id": "s:backend/app/api/routes/login.py:54:recover_password",
+   "name": "recover_password",
+   "file": "backend/app/api/routes/login.py",
+   "line": 54
+  },
+  "kids": [
+   {
+    "id": "s:backend/app/crud.py:34:get_user_by_email",
+    "name": "get_user_by_email",
+    "file": "backend/app/crud.py",
+    "line": 34,
+    "kids": []
+   },
+   {
+    "id": "s:backend/app/utils.py:105:generate_password_reset_token",
+    "name": "generate_password_reset_token",
+    "file": "backend/app/utils.py",
+    "line": 105,
+    "kids": []
+   },
+   {
+    "id": "s:backend/app/utils.py:70:generate_reset_password_email",
+    "name": "generate_reset_password_email",
+    "file": "backend/app/utils.py",
+    "line": 70,
+    "kids": [
+     {
+      "id": "s:backend/app/utils.py:25:render_email_template",
+      "name": "render_email_template",
+      "file": "backend/app/utils.py",
+      "line": 25
+     },
+     {
+      "id": "s:backend/app/utils.py:20:EmailData",
+      "name": "EmailData",
+      "file": "backend/app/utils.py",
+      "line": 20
+     }
+    ]
+   },
+   {
+    "id": "s:backend/app/utils.py:34:send_email",
+    "name": "send_email",
+    "file": "backend/app/utils.py",
+    "line": 34,
+    "kids": [
+     {
+      "id": "s:backend/app/models.py:109:Message",
+      "name": "Message",
+      "file": "backend/app/models.py",
+      "line": 109
+     }
+    ]
+   }
+  ]
+ },
+ "routes": {
+  "total": 23,
+  "items": [
+   {
+    "method": "POST",
+    "path": "/password-recovery/{email}",
+    "file": "backend/app/api/routes/login.py",
+    "line": 53,
+    "handler": "recover_password"
+   },
+   {
+    "method": "GET",
+    "path": "/items",
+    "file": "backend/app/api/routes/items.py",
+    "line": 13,
+    "handler": "read_items"
+   },
+   {
+    "method": "GET",
+    "path": "/items/{id}",
+    "file": "backend/app/api/routes/items.py",
+    "line": 48,
+    "handler": "read_item"
+   },
+   {
+    "method": "POST",
+    "path": "/items",
+    "file": "backend/app/api/routes/items.py",
+    "line": 61,
+    "handler": "create_item"
+   },
+   {
+    "method": "PUT",
+    "path": "/items/{id}",
+    "file": "backend/app/api/routes/items.py",
+    "line": 75,
+    "handler": "update_item"
+   },
+   {
+    "method": "DELETE",
+    "path": "/items/{id}",
+    "file": "backend/app/api/routes/items.py",
+    "line": 99,
+    "handler": "delete_item"
+   },
+   {
+    "method": "POST",
+    "path": "/login/access-token",
+    "file": "backend/app/api/routes/login.py",
+    "line": 23,
+    "handler": "login_access_token"
+   }
+  ]
+ },
+ "data": {
+  "databases": [
+   {
+    "kind": "ORM / query layer",
+    "via": "sqlalchemy"
+   }
+  ],
+  "env": 15,
+  "envNames": [
+   "CI",
+   "DATABASE_URL",
+   "EMAILS_FROM_EMAIL",
+   "FASTAPI_ENV",
+   "FIRST_SUPERUSER"
+  ],
+  "hosts": 2
+ },
+ "packages": [
+  {
+   "name": "react",
+   "eco": "npm",
+   "users": 35
+  },
+  {
+   "name": "lucide-react",
+   "eco": "npm",
+   "users": 25
+  },
+  {
+   "name": "fastapi",
+   "eco": "pypi",
+   "users": 20
+  },
+  {
+   "name": "sqlmodel",
+   "eco": "pypi",
+   "users": 20
+  },
+  {
+   "name": "@tanstack/react-router",
+   "eco": "npm",
+   "users": 17
+  },
+  {
+   "name": "@tanstack/react-query",
+   "eco": "npm",
+   "users": 15
+  }
+ ],
+ "excerpt": {
+  "file": "backend/app/api/routes/login.py",
+  "from": 53,
+  "hl": [
+   53,
+   59
+  ],
+  "lines": [
+   "@router.post(\"/password-recovery/{email}\")",
+   "def recover_password(email: str, session: SessionDep) -> Message:",
+   "    \"\"\"",
+   "    Password Recovery",
+   "    \"\"\"",
+   "    user = crud.get_user_by_email(session=session, email=email)",
+   "",
+   "    # Always return the same response to prevent email enumeration attacks",
+   "    # Only send email if user actually exists",
+   "    if user:"
+  ]
+ },
+ "health": {
+  "score": 84,
+  "cycles": 0,
+  "orphans": 15,
+  "big": 3,
+  "importConf": 0.994,
+  "callConf": 0.288
+ },
+ "atlas": {
+  "files": 57,
+  "lines": 3639,
+  "functions": 192,
+  "commit": "260061d"
+ }
+}

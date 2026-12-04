@@ -1,0 +1,104 @@
+[
+ {
+  "id": "fastapi-template",
+  "name": "full-stack-fastapi-template",
+  "blurb": "A public FastAPI + React backend: routes, an ORM layer, env vars, 49 packages.",
+  "stats": {
+   "files": 157,
+   "lines": 14387,
+   "components": 5,
+   "functions": 515,
+   "classes": 64,
+   "endpoints": 23,
+   "databases": 1,
+   "externalServices": 2,
+   "dependencies": 49,
+   "importedPackages": 49,
+   "languages": [
+    {
+     "name": "TypeScript",
+     "files": 109,
+     "lines": 11310,
+     "parsed": true
+    },
+    {
+     "name": "Python",
+     "files": 43,
+     "lines": 2934,
+     "parsed": true
+    },
+    {
+     "name": "CSS",
+     "files": 1,
+     "lines": 125,
+     "parsed": true
+    },
+    {
+     "name": "HTML",
+     "files": 4,
+     "lines": 18,
+     "parsed": true
+    }
+   ],
+   "callEdges": 412,
+   "importEdges": 344,
+   "analyzedAt": "2026-12-04T20:19:30.018Z",
+   "ms": 2862
+  },
+  "license": "MIT",
+  "url": "https://github.com/fastapi/full-stack-fastapi-template"
+ },
+ {
+  "id": "atlas-self",
+  "name": "ATLAS (this project)",
+  "blurb": "The analyzer, the local server and this site, read by themselves.",
+  "stats": {
+   "files": 57,
+   "lines": 3639,
+   "components": 4,
+   "functions": 192,
+   "classes": 0,
+   "endpoints": 0,
+   "databases": 0,
+   "externalServices": 3,
+   "dependencies": 10,
+   "importedPackages": 10,
+   "languages": [
+    {
+     "name": "JavaScript",
+     "files": 30,
+     "lines": 1931,
+     "parsed": true
+    },
+    {
+     "name": "Vue",
+     "files": 19,
+     "lines": 1333,
+     "parsed": true
+    },
+    {
+     "name": "CSS",
+     "files": 2,
+     "lines": 197,
+     "parsed": true
+    },
+    {
+     "name": "HTML",
+     "files": 4,
+     "lines": 96,
+     "parsed": true
+    },
+    {
+     "name": "Python",
+     "files": 2,
+     "lines": 82,
+     "parsed": true
+    }
+   ],
+   "callEdges": 243,
+   "importEdges": 83,
+   "analyzedAt": "2026-12-04T20:19:30.497Z",
+   "ms": 449
+  }
+ }
+]
